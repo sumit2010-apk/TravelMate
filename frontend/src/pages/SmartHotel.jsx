@@ -3,6 +3,9 @@ import axios from "axios";
 
 function SmartHotel() {
 
+  const API_URL =
+    "https://travelmate1-u8qz.onrender.com";
+
   const [location, setLocation] =
     useState("");
 
@@ -12,14 +15,26 @@ function SmartHotel() {
   const [hotel, setHotel] =
     useState(null);
 
+  const [loading, setLoading] =
+    useState(false);
+
   const recommendHotel =
     async () => {
 
+      if (!location || !budget) {
+        alert(
+          "Please enter destination and budget."
+        );
+        return;
+      }
+
       try {
+
+        setLoading(true);
 
         const response =
           await axios.get(
-            `http://localhost:5000/api/travel/smart-hotel?location=${location}&budget=${budget}`
+            `${API_URL}/api/travel/smart-hotel?location=${location}&budget=${budget}`
           );
 
         setHotel(
@@ -30,6 +45,16 @@ function SmartHotel() {
 
         console.log(error);
 
+        alert(
+          "No suitable hotel found."
+        );
+
+        setHotel(null);
+
+      } finally {
+
+        setLoading(false);
+
       }
 
     };
@@ -38,7 +63,10 @@ function SmartHotel() {
 
     <div
       style={{
-        padding: "40px"
+        padding: "40px",
+        maxWidth: "800px",
+        margin: "auto",
+        textAlign: "center"
       }}
     >
 
@@ -47,6 +75,7 @@ function SmartHotel() {
       </h1>
 
       <input
+        type="text"
         placeholder="Destination"
         value={location}
         onChange={(e) =>
@@ -54,6 +83,12 @@ function SmartHotel() {
             e.target.value
           )
         }
+        style={{
+          padding: "12px",
+          width: "300px",
+          borderRadius: "8px",
+          border: "1px solid #ccc"
+        }}
       />
 
       <br /><br />
@@ -67,6 +102,12 @@ function SmartHotel() {
             e.target.value
           )
         }
+        style={{
+          padding: "12px",
+          width: "300px",
+          borderRadius: "8px",
+          border: "1px solid #ccc"
+        }}
       />
 
       <br /><br />
@@ -75,48 +116,65 @@ function SmartHotel() {
         onClick={
           recommendHotel
         }
+        style={{
+          padding: "12px 25px",
+          background: "#023047",
+          color: "white",
+          border: "none",
+          borderRadius: "8px",
+          cursor: "pointer"
+        }}
       >
-        Find Best Hotel
+        {
+          loading
+            ? "Searching..."
+            : "Find Best Hotel"
+        }
       </button>
 
-      {
-        hotel && (
+      {hotel && (
 
-          <div
+        <div
+          style={{
+            marginTop: "40px",
+            border: "1px solid #ddd",
+            padding: "20px",
+            borderRadius: "12px",
+            background: "white",
+            boxShadow:
+              "0 5px 15px rgba(0,0,0,.1)"
+          }}
+        >
+
+          <img
+            src={hotel.image}
+            alt={hotel.name}
             style={{
-              marginTop: "30px",
-              border:
-                "1px solid #ddd",
-              padding: "20px"
+              width: "100%",
+              maxWidth: "500px",
+              borderRadius: "10px"
             }}
-          >
+          />
 
-            <img
-              src={hotel.image}
-              alt={hotel.name}
-              width="400"
-            />
+          <h2>
+            {hotel.name}
+          </h2>
 
-            <h2>
-              {hotel.name}
-            </h2>
+          <p>
+            📍 {hotel.location}
+          </p>
 
-            <p>
-              📍 {hotel.location}
-            </p>
+          <p>
+            ⭐ {hotel.rating}
+          </p>
 
-            <p>
-              ⭐ {hotel.rating}
-            </p>
+          <p>
+            💰 ₹ {hotel.price}
+          </p>
 
-            <p>
-              ₹ {hotel.price}
-            </p>
+        </div>
 
-          </div>
-
-        )
-      }
+      )}
 
     </div>
 

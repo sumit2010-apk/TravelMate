@@ -2,7 +2,6 @@ import { useState } from "react";
 import axios from "axios";
 
 function Admin() {
-
   const [hotel, setHotel] = useState({
     name: "",
     location: "",
@@ -22,6 +21,9 @@ function Admin() {
     price: ""
   });
 
+  const API_URL =
+    "https://travelmate1-u8qz.onrender.com";
+
   const handleChange = (e) => {
     setHotel({
       ...hotel,
@@ -30,48 +32,72 @@ function Admin() {
   };
 
   const addHotel = async () => {
-
     try {
-
       await axios.post(
-        "http://localhost:5000/api/admin/hotel",
+        `${API_URL}/api/admin/hotel`,
         hotel
       );
 
-      alert("Hotel Added Successfully");
+      alert(
+        "Hotel Added Successfully"
+      );
+
+      setHotel({
+        name: "",
+        location: "",
+        image: "",
+        rating: "",
+        price: ""
+      });
 
     } catch (error) {
-
       console.log(error);
-      alert("Failed");
 
+      alert(
+        "Failed to add hotel"
+      );
     }
-
   };
 
   const addPackage = async () => {
-
     try {
-
       await axios.post(
-        "http://localhost:5000/api/admin/package",
+        `${API_URL}/api/admin/package`,
         pkg
       );
 
-      alert("Package Added Successfully");
+      alert(
+        "Package Added Successfully"
+      );
+
+      setPkg({
+        place: "",
+        image: "",
+        days: "",
+        hotel: "",
+        travel: "",
+        rating: "",
+        discount: "",
+        price: ""
+      });
 
     } catch (error) {
-
       console.log(error);
-      alert("Failed");
 
+      alert(
+        "Failed to add package"
+      );
     }
-
   };
 
   return (
-    <div style={{ padding: "40px" }}>
-
+    <div
+      style={{
+        padding: "40px",
+        maxWidth: "700px",
+        margin: "auto"
+      }}
+    >
       <h1>Admin Panel</h1>
 
       <h2>Add Hotel</h2>
@@ -80,6 +106,7 @@ function Admin() {
         type="text"
         name="name"
         placeholder="Hotel Name"
+        value={hotel.name}
         onChange={handleChange}
       />
 
@@ -89,6 +116,7 @@ function Admin() {
         type="text"
         name="location"
         placeholder="Location"
+        value={hotel.location}
         onChange={handleChange}
       />
 
@@ -98,6 +126,7 @@ function Admin() {
         type="text"
         name="image"
         placeholder="Image URL"
+        value={hotel.image}
         onChange={handleChange}
       />
 
@@ -107,6 +136,7 @@ function Admin() {
         type="number"
         name="rating"
         placeholder="Rating"
+        value={hotel.rating}
         onChange={handleChange}
       />
 
@@ -116,6 +146,7 @@ function Admin() {
         type="number"
         name="price"
         placeholder="Price"
+        value={hotel.price}
         onChange={handleChange}
       />
 
@@ -125,13 +156,14 @@ function Admin() {
         Add Hotel
       </button>
 
-      <hr style={{ margin: "30px 0" }} />
+      <hr style={{ margin: "40px 0" }} />
 
       <h2>Add Package</h2>
 
       <input
         type="text"
         placeholder="Place"
+        value={pkg.place}
         onChange={(e) =>
           setPkg({
             ...pkg,
@@ -145,6 +177,7 @@ function Admin() {
       <input
         type="text"
         placeholder="Image URL"
+        value={pkg.image}
         onChange={(e) =>
           setPkg({
             ...pkg,
@@ -158,6 +191,7 @@ function Admin() {
       <input
         type="text"
         placeholder="Days"
+        value={pkg.days}
         onChange={(e) =>
           setPkg({
             ...pkg,
@@ -171,6 +205,7 @@ function Admin() {
       <input
         type="text"
         placeholder="Hotel"
+        value={pkg.hotel}
         onChange={(e) =>
           setPkg({
             ...pkg,
@@ -184,6 +219,7 @@ function Admin() {
       <input
         type="text"
         placeholder="Travel"
+        value={pkg.travel}
         onChange={(e) =>
           setPkg({
             ...pkg,
@@ -197,6 +233,7 @@ function Admin() {
       <input
         type="number"
         placeholder="Rating"
+        value={pkg.rating}
         onChange={(e) =>
           setPkg({
             ...pkg,
@@ -210,6 +247,7 @@ function Admin() {
       <input
         type="number"
         placeholder="Discount"
+        value={pkg.discount}
         onChange={(e) =>
           setPkg({
             ...pkg,
@@ -223,6 +261,7 @@ function Admin() {
       <input
         type="number"
         placeholder="Price"
+        value={pkg.price}
         onChange={(e) =>
           setPkg({
             ...pkg,
@@ -236,7 +275,6 @@ function Admin() {
       <button onClick={addPackage}>
         Add Package
       </button>
-
     </div>
   );
 }

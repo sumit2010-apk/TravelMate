@@ -1,8 +1,14 @@
 import { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+
 function Login() {
-const navigate = useNavigate();
+
+  const navigate = useNavigate();
+
+  const API_URL =
+    "https://travelmate1-u8qz.onrender.com";
+
   const [user, setUser] = useState({
     email: "",
     password: ""
@@ -22,7 +28,7 @@ const navigate = useNavigate();
     try {
 
       const response = await axios.post(
-        "http://localhost:5000/api/auth/login",
+        `${API_URL}/api/auth/login`,
         user
       );
 
@@ -33,14 +39,22 @@ const navigate = useNavigate();
 
       localStorage.setItem(
         "user",
-        JSON.stringify(response.data.user)
+        JSON.stringify(
+          response.data.user
+        )
       );
 
-      alert("Login Successful");
-      navigate("/dashboard");
-      console.log(response.data);
+      alert(
+        "Login Successful"
+      );
+
+      navigate(
+        "/dashboard"
+      );
 
     } catch (error) {
+
+      console.log(error);
 
       alert(
         error.response?.data?.message ||
@@ -52,6 +66,7 @@ const navigate = useNavigate();
   };
 
   return (
+
     <div className="auth-page">
 
       <form
@@ -67,6 +82,7 @@ const navigate = useNavigate();
           value={user.email}
           placeholder="Enter Email"
           onChange={handleChange}
+          required
         />
 
         <input
@@ -75,6 +91,7 @@ const navigate = useNavigate();
           value={user.password}
           placeholder="Enter Password"
           onChange={handleChange}
+          required
         />
 
         <button type="submit">
@@ -84,6 +101,7 @@ const navigate = useNavigate();
       </form>
 
     </div>
+
   );
 }
 

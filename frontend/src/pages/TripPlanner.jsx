@@ -17,18 +17,25 @@ function TripPlanner() {
 
   const generatePlan = () => {
 
+    if (
+      !destination ||
+      !days ||
+      !people ||
+      !interest
+    ) {
+      alert("Please fill all fields.");
+      return;
+    }
+
     let itinerary = "";
     let costPerPersonPerDay = 0;
     let status = "";
-
-    // ================= GOA =================
 
     if (destination.toLowerCase() === "goa") {
 
       costPerPersonPerDay = 2500;
 
       if (interest.toLowerCase() === "adventure") {
-
         itinerary = `
 Day 1
 🏖 Calangute Beach
@@ -47,11 +54,9 @@ Day 4
 🛍 Shopping
 ✈ Return Journey
 `;
-
       }
 
       else if (interest.toLowerCase() === "family") {
-
         itinerary = `
 Day 1
 🏖 Miramar Beach
@@ -69,11 +74,9 @@ Day 4
 ☕ Breakfast
 ✈ Return Journey
 `;
-
       }
 
       else if (interest.toLowerCase() === "religious") {
-
         itinerary = `
 Day 1
 ⛪ Basilica of Bom Jesus
@@ -87,14 +90,6 @@ Day 3
 Day 4
 ✈ Return Journey
 `;
-
-      }
-
-      else {
-
-        itinerary =
-          "Please select Adventure, Family or Religious.";
-
       }
 
       status = `
@@ -102,24 +97,16 @@ Day 4
 🚗 Traffic: Medium
 👥 Crowd: Medium
 
-✅ Best Time To Visit:
+✅ Best Time:
 November to February
 `;
-
     }
 
-    // ================= MANALI =================
-
-    else if (
-      destination.toLowerCase() === "manali"
-    ) {
+    else if (destination.toLowerCase() === "manali") {
 
       costPerPersonPerDay = 3000;
 
-      if (
-        interest.toLowerCase() === "adventure"
-      ) {
-
+      if (interest.toLowerCase() === "adventure") {
         itinerary = `
 Day 1
 🏔 Hadimba Temple
@@ -133,13 +120,9 @@ Day 3
 Day 4
 🛍 Mall Road
 `;
-
       }
 
-      else if (
-        interest.toLowerCase() === "family"
-      ) {
-
+      else if (interest.toLowerCase() === "family") {
         itinerary = `
 Day 1
 🌲 Nature Walk
@@ -153,14 +136,6 @@ Day 3
 Day 4
 🛍 Shopping
 `;
-
-      }
-
-      else {
-
-        itinerary =
-          "Please select Adventure or Family.";
-
       }
 
       status = `
@@ -170,17 +145,11 @@ Day 4
 
 ⚠ Carry warm clothes.
 `;
-
     }
 
     else {
-
-      itinerary =
-        "Destination not available.";
-
-      status =
-        "No recommendation available.";
-
+      itinerary = "Destination not available.";
+      status = "No recommendation available.";
     }
 
     let totalCost =
@@ -190,31 +159,34 @@ Day 4
 
     let discountPercentage = 0;
 
-    if (coupon === "WELCOME10") {
+    if (coupon === "WELCOME10")
       discountPercentage = 10;
-    }
 
-    if (coupon === "SUMMER20") {
+    if (coupon === "SUMMER20")
       discountPercentage = 20;
-    }
 
-    if (coupon === "GOA500") {
+    if (coupon === "GOA500")
       discountPercentage = 5;
-    }
 
     const discountedPrice =
       totalCost -
-      (totalCost *
-        discountPercentage) /
-        100;
+      (totalCost * discountPercentage) / 100;
 
     setEstimatedCost(totalCost);
     setDiscount(discountPercentage);
     setFinalCost(discountedPrice);
 
+    if (
+      budget &&
+      Number(budget) < discountedPrice
+    ) {
+      alert(
+        "Your budget is lower than the estimated trip cost."
+      );
+    }
+
     setTravelStatus(status);
     setPlan(itinerary);
-
   };
 
   return (
@@ -230,7 +202,7 @@ Day 4
       <h1>AI Trip Planner</h1>
 
       <input
-        placeholder="Destination"
+        placeholder="Destination (Goa / Manali)"
         value={destination}
         onChange={(e) =>
           setDestination(e.target.value)
@@ -240,6 +212,7 @@ Day 4
       <br /><br />
 
       <input
+        type="number"
         placeholder="Budget"
         value={budget}
         onChange={(e) =>
@@ -250,6 +223,7 @@ Day 4
       <br /><br />
 
       <input
+        type="number"
         placeholder="Days"
         value={days}
         onChange={(e) =>
@@ -260,6 +234,7 @@ Day 4
       <br /><br />
 
       <input
+        type="number"
         placeholder="People"
         value={people}
         onChange={(e) =>
@@ -270,7 +245,7 @@ Day 4
       <br /><br />
 
       <input
-        placeholder="Interest (Adventure / Family / Religious)"
+        placeholder="Adventure / Family / Religious"
         value={interest}
         onChange={(e) =>
           setInterest(e.target.value)
@@ -296,23 +271,17 @@ Day 4
       <hr />
 
       <h2>Estimated Cost: ₹{estimatedCost}</h2>
-
       <h2>Discount: {discount}%</h2>
-
       <h2>Final Cost: ₹{finalCost}</h2>
 
       <h2>Travel Recommendation</h2>
-
       <pre>{travelStatus}</pre>
 
       <h2>Generated Itinerary</h2>
-
       <pre>{plan}</pre>
 
     </div>
-
   );
-
 }
 
 export default TripPlanner;

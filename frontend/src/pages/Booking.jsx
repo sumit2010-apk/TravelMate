@@ -1,11 +1,16 @@
 import { useState } from "react";
 import axios from "axios";
+
 function Booking() {
+
+  const API_URL =
+    "https://travelmate1-u8qz.onrender.com";
 
   const [destination, setDestination] = useState("Goa");
   const [people, setPeople] = useState(1);
   const [days, setDays] = useState(1);
   const [coupon, setCoupon] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const calculateCost = () => {
 
@@ -22,40 +27,60 @@ function Booking() {
 
     return Math.round(total);
   };
+
   const handleBooking = async () => {
 
-  try {
+    try {
 
-    const user = JSON.parse(
-      localStorage.getItem("user")
-    );
+      const user = JSON.parse(
+        localStorage.getItem("user")
+      );
 
-    const bookingData = {
-      userEmail: user.email,
-      destination,
-      people,
-      days,
-      totalCost: calculateCost()
-    };
+      if (!user) {
+        alert(
+          "Please login first."
+        );
+        return;
+      }
 
-    const response = await axios.post(
-      "http://localhost:5000/api/bookings/create",
-      bookingData
-    );
+      setLoading(true);
 
-    alert("Booking Saved Successfully");
+      const bookingData = {
+        userEmail: user.email,
+        destination,
+        people,
+        days,
+        totalCost: calculateCost()
+      };
 
-    console.log(response.data);
+      const response = await axios.post(
+        `${API_URL}/api/bookings/create`,
+        bookingData
+      );
 
-  } catch (error) {
+      alert(
+        "Booking Saved Successfully"
+      );
 
-    alert("Booking Failed");
+      console.log(
+        response.data
+      );
 
-    console.log(error);
+    } catch (error) {
 
-  }
+      console.log(error);
 
-};
+      alert(
+        "Booking Failed"
+      );
+
+    } finally {
+
+      setLoading(false);
+
+    }
+
+  };
 
   return (
     <div className="booking-page">
@@ -64,59 +89,97 @@ function Booking() {
 
       <div className="booking-form">
 
-        <label>Destination</label>
+        <label>
+          Destination
+        </label>
 
         <select
           value={destination}
           onChange={(e) =>
-            setDestination(e.target.value)
+            setDestination(
+              e.target.value
+            )
           }
         >
-          <option>Goa</option>
-          <option>Manali</option>
-          <option>Jaipur</option>
+          <option>
+            Goa
+          </option>
+
+          <option>
+            Manali
+          </option>
+
+          <option>
+            Jaipur
+          </option>
         </select>
 
-        <label>Number of People</label>
+        <label>
+          Number of People
+        </label>
 
         <input
           type="number"
           value={people}
           min="1"
           onChange={(e) =>
-            setPeople(e.target.value)
+            setPeople(
+              Number(
+                e.target.value
+              )
+            )
           }
         />
 
-        <label>Number of Days</label>
+        <label>
+          Number of Days
+        </label>
 
         <input
           type="number"
           value={days}
           min="1"
           onChange={(e) =>
-            setDays(e.target.value)
+            setDays(
+              Number(
+                e.target.value
+              )
+            )
           }
         />
 
-        <label>Coupon Code</label>
+        <label>
+          Coupon Code
+        </label>
 
         <input
           type="text"
           placeholder="TRAVEL10"
           value={coupon}
           onChange={(e) =>
-            setCoupon(e.target.value)
+            setCoupon(
+              e.target.value
+            )
           }
         />
 
         <h2>
-          Estimated Cost: ₹ {calculateCost()}
+          Estimated Cost:
+          ₹ {calculateCost()}
         </h2>
 
-        <button onClick={handleBooking}>
-  Proceed To Booking
-</button>
+        <button
+          onClick={
+            handleBooking
+          }
+          disabled={loading}
+        >
+          {
+            loading
+              ? "Saving..."
+              : "Proceed To Booking"
+          }
+        </button>
 
       </div>
 

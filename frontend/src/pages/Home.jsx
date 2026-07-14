@@ -1,6 +1,26 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 function Home() {
+
+  const [destination, setDestination] =
+    useState("");
+
+  const navigate = useNavigate();
+
+  const handleSearch = () => {
+
+    if (!destination.trim()) {
+      alert("Please enter a destination");
+      return;
+    }
+
+    navigate(
+      `/hotels?location=${destination}`
+    );
+
+  };
+
   return (
     <div>
 
@@ -13,19 +33,31 @@ function Home() {
           </h1>
 
           <p>
-            Discover amazing hotels, tour packages,
-            AI-powered trip plans and unforgettable experiences.
+            Discover amazing hotels,
+            tour packages, AI-powered
+            trip plans and unforgettable
+            experiences.
           </p>
 
           <div className="search-box">
+
             <input
               type="text"
+              value={destination}
+              onChange={(e) =>
+                setDestination(
+                  e.target.value
+                )
+              }
               placeholder="Search Destination (Goa, Manali, Jaipur...)"
             />
 
-            <button>
+            <button
+              onClick={handleSearch}
+            >
               Search
             </button>
+
           </div>
 
           <div className="hero-buttons">

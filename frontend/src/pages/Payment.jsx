@@ -3,6 +3,9 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 function Payment() {
 
+  const API_URL =
+    "https://travelmate1-u8qz.onrender.com";
+
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -13,101 +16,111 @@ function Payment() {
   const handlePayment = async () => {
 
     if (amount <= 0) {
-      alert("Please select a hotel or package first.");
+      alert(
+        "Please select a hotel or package first."
+      );
       return;
     }
 
     try {
 
       const order = await axios.post(
-        "http://localhost:5000/api/payment/create-order",
+        `${API_URL}/api/payment/create-order`,
         {
           amount: amount
         }
       );
 
       const options = {
-        key: import.meta.env.VITE_RAZORPAY_KEY_ID,
 
-        amount: order.data.amount,
+        key:
+          import.meta.env
+            .VITE_RAZORPAY_KEY_ID,
 
-        currency: order.data.currency,
+        amount:
+          order.data.amount,
 
-        name: "TravelMate",
+        currency:
+          order.data.currency,
 
-        description: `${type} Booking Payment`,
+        name:
+          "TravelMate",
 
-        order_id: order.data.id,
+        description:
+          `${type} Booking Payment`,
 
-        handler: async function (response) {
+        order_id:
+          order.data.id,
+
+        handler: async function (
+          response
+        ) {
 
           try {
 
-            const user = JSON.parse(
-              localStorage.getItem("user")
-            );
-            console.log("User object:", user);
+            const user =
+              JSON.parse(
+                localStorage.getItem(
+                  "user"
+                )
+              );
 
             await axios.post(
-              "http://localhost:5000/api/bookings/create",
+              `${API_URL}/api/bookings/create`,
               {
-                userId: user?._id || "",
-                userEmail: user?.email || "",
+                userEmail:
+                  user?.email ||
+                  "guest@travelmate.com",
 
-                bookingType: type,
+                destination:
+                  name,
 
-                bookingName: name,
+                people: 1,
 
-                amount: amount,
+                days: 1,
 
-                paymentId:
-                  response.razorpay_payment_id,
-
-                orderId:
-                  response.razorpay_order_id
+                totalCost:
+                  amount
               }
             );
-
-            navigate("/success", {
-              state: {
-                paymentId:
-                  response.razorpay_payment_id,
-
-                orderId:
-                  response.razorpay_order_id,
-
-                amount: amount,
-
-                type: type,
-
-                name: name
-              }
-            });
 
           } catch (error) {
 
-            console.log(error);
-
-            alert(
-              "Payment succeeded but booking could not be saved."
+            console.log(
+              "Booking save failed:",
+              error
             );
 
           }
 
+          alert(
+            `${type} booking successful!\nPayment ID: ${response.razorpay_payment_id}`
+          );
+
+          navigate(
+            "/dashboard"
+          );
+
         },
 
         prefill: {
-          name: "Sumit Singh",
-          email: "sumitsing2611@gmail.com"
+          name:
+            "Sumit Singh",
+
+          email:
+            "sumitsing2611@gmail.com"
         },
 
         theme: {
-          color: "#023047"
+          color:
+            "#023047"
         }
       };
 
       const razorpay =
-        new window.Razorpay(options);
+        new window.Razorpay(
+          options
+        );
 
       razorpay.open();
 
@@ -115,7 +128,9 @@ function Payment() {
 
       console.log(error);
 
-      alert("Payment Failed");
+      alert(
+        "Payment Failed"
+      );
 
     }
 
@@ -159,23 +174,41 @@ function Payment() {
 
           <h1
             style={{
-              color: "#023047"
+              color:
+                "#023047"
             }}
           >
             ₹{amount}
           </h1>
 
           <button
-            onClick={handlePayment}
+            onClick={
+              handlePayment
+            }
             style={{
-              padding: "15px 40px",
-              fontSize: "18px",
-              border: "none",
-              borderRadius: "10px",
-              background: "#ffb703",
-              cursor: "pointer",
-              fontWeight: "bold",
-              marginTop: "20px"
+              padding:
+                "15px 40px",
+
+              fontSize:
+                "18px",
+
+              border:
+                "none",
+
+              borderRadius:
+                "10px",
+
+              background:
+                "#ffb703",
+
+              cursor:
+                "pointer",
+
+              fontWeight:
+                "bold",
+
+              marginTop:
+                "20px"
             }}
           >
             Pay ₹{amount}
@@ -192,20 +225,34 @@ function Payment() {
           </h2>
 
           <p>
-            Please choose a hotel or package first.
+            Please choose a hotel
+            or package first.
           </p>
 
           <button
             onClick={() =>
-              navigate("/hotels")
+              navigate(
+                "/hotels"
+              )
             }
             style={{
-              padding: "12px 25px",
-              border: "none",
-              borderRadius: "10px",
-              background: "#023047",
-              color: "white",
-              cursor: "pointer"
+              padding:
+                "12px 25px",
+
+              border:
+                "none",
+
+              borderRadius:
+                "10px",
+
+              background:
+                "#023047",
+
+              color:
+                "white",
+
+              cursor:
+                "pointer"
             }}
           >
             Browse Hotels
@@ -216,6 +263,7 @@ function Payment() {
       )}
 
     </div>
+
   );
 }
 

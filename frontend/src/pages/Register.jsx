@@ -1,6 +1,13 @@
 import { useState } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
+
 function Register() {
+
+  const navigate = useNavigate();
+
+  const API_URL =
+    "https://travelmate1-u8qz.onrender.com";
 
   const [user, setUser] = useState({
     name: "",
@@ -11,41 +18,54 @@ function Register() {
   const handleChange = (e) => {
     setUser({
       ...user,
-      [e.target.name]: e.target.value
+      [e.target.name]:
+        e.target.value
     });
   };
 
   const handleSubmit = async (e) => {
-  e.preventDefault();
 
-  try {
+    e.preventDefault();
 
-    const response = await axios.post(
-      "http://localhost:5000/api/auth/register",
-      user
-    );
+    try {
 
-    alert("Registration Successful");
+      const response =
+        await axios.post(
+          `${API_URL}/api/auth/register`,
+          user
+        );
 
-    console.log(response.data);
+      alert(
+        "Registration Successful"
+      );
 
-    setUser({
-      name: "",
-      email: "",
-      password: ""
-    });
+      console.log(
+        response.data
+      );
 
-  } catch (error) {
+      setUser({
+        name: "",
+        email: "",
+        password: ""
+      });
 
-    alert(
-      error.response?.data?.message ||
-      "Registration Failed"
-    );
+      navigate("/login");
 
-  }
-};
-  
+    } catch (error) {
+
+      console.log(error);
+
+      alert(
+        error.response?.data?.message ||
+        "Registration Failed"
+      );
+
+    }
+
+  };
+
   return (
+
     <div className="auth-page">
 
       <form
@@ -53,7 +73,9 @@ function Register() {
         onSubmit={handleSubmit}
       >
 
-        <h1>Register</h1>
+        <h1>
+          Register
+        </h1>
 
         <input
           type="text"
@@ -61,6 +83,7 @@ function Register() {
           value={user.name}
           placeholder="Enter Name"
           onChange={handleChange}
+          required
         />
 
         <input
@@ -69,6 +92,7 @@ function Register() {
           value={user.email}
           placeholder="Enter Email"
           onChange={handleChange}
+          required
         />
 
         <input
@@ -77,6 +101,7 @@ function Register() {
           value={user.password}
           placeholder="Enter Password"
           onChange={handleChange}
+          required
         />
 
         <button type="submit">
@@ -86,7 +111,9 @@ function Register() {
       </form>
 
     </div>
+
   );
+
 }
 
 export default Register;

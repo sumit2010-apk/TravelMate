@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { getWeather } from "../services/weatherService";
+
 function Recommendation() {
 
   const [destination, setDestination] =
@@ -13,25 +14,30 @@ function Recommendation() {
 
   const [result, setResult] =
     useState(null);
-  const [weather, setWeather] = useState(null);
+
+  const [weather, setWeather] =
+    useState(null);
 
   const getRecommendation = async () => {
-   try {
 
-  const weatherData =
-    await getWeather(destination);
+    try {
 
-  setWeather(weatherData);
+      const weatherData =
+        await getWeather(destination);
 
-} catch (error) {
+      setWeather(weatherData);
 
-  console.log("Weather Error:", error);
+    } catch (error) {
 
-  if (error.response) {
-    console.log(error.response.data);
-  }
+      console.log(
+        "Weather Error:",
+        error
+      );
 
-}
+      setWeather(null);
+
+    }
+
     let recommendation = {};
 
     if (
@@ -40,12 +46,23 @@ function Recommendation() {
     ) {
 
       recommendation = {
-        package: "Goa Beach Package",
-        weather: "Sunny ☀️",
-        crowd: "Medium 👥",
-        traffic: "Low 🚗",
-        estimatedCost: 18000,
-        status: "Recommended"
+        package:
+          "Goa Beach Package",
+
+        weather:
+          "Sunny ☀️",
+
+        crowd:
+          "Medium 👥",
+
+        traffic:
+          "Low 🚗",
+
+        estimatedCost:
+          18000,
+
+        status:
+          "Recommended ✅"
       };
 
     } else if (
@@ -54,33 +71,58 @@ function Recommendation() {
     ) {
 
       recommendation = {
-        package: "Manali Adventure Package",
-        weather: "Cold ❄️",
-        crowd: "High 👥",
-        traffic: "Medium 🚗",
-        estimatedCost: 20000,
-        status: "Recommended"
+        package:
+          "Manali Adventure Package",
+
+        weather:
+          "Cold ❄️",
+
+        crowd:
+          "High 👥",
+
+        traffic:
+          "Medium 🚗",
+
+        estimatedCost:
+          20000,
+
+        status:
+          "Recommended ✅"
       };
 
     } else {
 
       recommendation = {
-        package: "No Suitable Package",
+        package:
+          "No Suitable Package",
+
         weather: "-",
         crowd: "-",
         traffic: "-",
+
         estimatedCost: 0,
-        status: "Increase Budget"
+
+        status:
+          "Increase Budget ❌"
       };
 
     }
 
-    setResult(recommendation);
+    setResult(
+      recommendation
+    );
 
   };
 
   return (
-    <div style={{ padding: "40px" }}>
+
+    <div
+      style={{
+        padding: "40px",
+        maxWidth: "800px",
+        margin: "auto"
+      }}
+    >
 
       <h1>
         Smart Travel Recommendation
@@ -89,11 +131,18 @@ function Recommendation() {
       <select
         value={destination}
         onChange={(e) =>
-          setDestination(e.target.value)
+          setDestination(
+            e.target.value
+          )
         }
       >
-        <option>Goa</option>
-        <option>Manali</option>
+        <option>
+          Goa
+        </option>
+
+        <option>
+          Manali
+        </option>
       </select>
 
       <br /><br />
@@ -103,7 +152,9 @@ function Recommendation() {
         placeholder="Budget"
         value={budget}
         onChange={(e) =>
-          setBudget(e.target.value)
+          setBudget(
+            e.target.value
+          )
         }
       />
 
@@ -114,78 +165,112 @@ function Recommendation() {
         placeholder="People"
         value={people}
         onChange={(e) =>
-          setPeople(e.target.value)
+          setPeople(
+            e.target.value
+          )
         }
       />
 
       <br /><br />
 
       <button
-        onClick={getRecommendation}
+        onClick={
+          getRecommendation
+        }
       >
         Get Recommendation
       </button>
-       {weather && (
 
-  <div
-    style={{
-      border: "1px solid #ddd",
-      padding: "20px",
-      marginTop: "20px",
-      borderRadius: "10px",
-      backgroundColor: "#f5f5f5"
-    }}
-  >
+      {weather && (
 
-    <h2>Live Weather</h2>
+        <div
+          style={{
+            border:
+              "1px solid #ddd",
 
-    <p>
-      🌡 Temperature:
-      {weather.main.temp}°C
-    </p>
+            padding:
+              "20px",
 
-    <p>
-      ☁ Condition:
-      {weather.weather[0].description}
-    </p>
+            marginTop:
+              "20px",
 
-    <p>
-      💧 Humidity:
-      {weather.main.humidity}%
-    </p>
+            borderRadius:
+              "10px",
 
-    <p>
-      🌬 Wind Speed:
-      {weather.wind.speed} m/s
-    </p>
+            background:
+              "#f5f5f5"
+          }}
+        >
 
-  </div>
+          <h2>
+            Live Weather
+          </h2>
 
-)}
+          <p>
+            🌡 Temperature:
+            {" "}
+            {weather.main.temp}°C
+          </p>
+
+          <p>
+            ☁ Condition:
+            {" "}
+            {weather.weather[0].description}
+          </p>
+
+          <p>
+            💧 Humidity:
+            {" "}
+            {weather.main.humidity}%
+          </p>
+
+          <p>
+            🌬 Wind Speed:
+            {" "}
+            {weather.wind.speed} m/s
+          </p>
+
+        </div>
+
+      )}
+
       {result && (
 
         <div
           style={{
-            marginTop: "30px",
-            border: "1px solid #ddd",
-            padding: "20px"
+            marginTop:
+              "30px",
+
+            border:
+              "1px solid #ddd",
+
+            padding:
+              "20px",
+
+            borderRadius:
+              "10px"
           }}
         >
 
-          <h2>{result.package}</h2>
+          <h2>
+            {result.package}
+          </h2>
 
           <p>
             Weather:
+            {" "}
             {result.weather}
           </p>
 
           <p>
             Crowd:
+            {" "}
             {result.crowd}
           </p>
 
           <p>
             Traffic:
+            {" "}
             {result.traffic}
           </p>
 
@@ -203,7 +288,9 @@ function Recommendation() {
       )}
 
     </div>
+
   );
+
 }
 
 export default Recommendation;

@@ -4,21 +4,30 @@ import { useNavigate } from "react-router-dom";
 
 function Packages() {
 
-  const [packages, setPackages] = useState([]);
-  const [search, setSearch] = useState("");
+  const API_URL =
+    "https://travelmate1-u8qz.onrender.com";
 
-  const navigate = useNavigate();
+  const [packages, setPackages] =
+    useState([]);
+
+  const [search, setSearch] =
+    useState("");
+
+  const navigate =
+    useNavigate();
 
   useEffect(() => {
     fetchPackages();
   }, []);
 
   const fetchPackages = async () => {
+
     try {
 
-      const response = await axios.get(
-        `http://localhost:5000/api/travel/packages?location=${search}`
-      );
+      const response =
+        await axios.get(
+          `${API_URL}/api/travel/packages?location=${search}`
+        );
 
       setPackages(response.data);
 
@@ -27,6 +36,7 @@ function Packages() {
       console.log(error);
 
     }
+
   };
 
   const handleBooking = (pkg) => {
@@ -44,6 +54,7 @@ function Packages() {
   };
 
   return (
+
     <div className="package-page">
 
       <h1>Best Tour Packages</h1>
@@ -54,6 +65,7 @@ function Packages() {
           marginBottom: "20px"
         }}
       >
+
         <input
           type="text"
           placeholder="Search Goa, Manali..."
@@ -63,18 +75,22 @@ function Packages() {
           }
           style={{
             padding: "12px",
-            width: "300px"
+            width: "300px",
+            borderRadius: "8px",
+            border: "1px solid #ccc"
           }}
         />
 
         <button
           onClick={fetchPackages}
           style={{
-            marginLeft: "10px"
+            marginLeft: "10px",
+            padding: "12px 20px"
           }}
         >
           Search
         </button>
+
       </div>
 
       <div className="package-grid">
@@ -139,6 +155,7 @@ function Packages() {
       </div>
 
     </div>
+
   );
 }
 

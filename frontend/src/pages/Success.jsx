@@ -6,16 +6,16 @@ function Success() {
   const navigate = useNavigate();
 
   const paymentId =
-    location.state?.paymentId || "";
+    location.state?.paymentId || "N/A";
 
   const amount =
-    location.state?.amount || "";
+    location.state?.amount || 0;
 
   const type =
-    location.state?.type || "";
+    location.state?.type || "Booking";
 
   const name =
-    location.state?.name || "";
+    location.state?.name || "TravelMate";
 
   return (
     <div
@@ -23,7 +23,8 @@ function Success() {
         minHeight: "80vh",
         display: "flex",
         justifyContent: "center",
-        alignItems: "center"
+        alignItems: "center",
+        padding: "20px"
       }}
     >
       <div
@@ -34,7 +35,8 @@ function Success() {
           boxShadow:
             "0 5px 20px rgba(0,0,0,.15)",
           textAlign: "center",
-          width: "500px"
+          width: "500px",
+          maxWidth: "100%"
         }}
       >
 
@@ -60,26 +62,47 @@ function Success() {
 
         <br /><br />
 
-        <button
-          onClick={() =>
-            navigate("/dashboard")
-          }
+        <div
           style={{
-            padding:
-              "12px 25px",
-            border: "none",
-            borderRadius:
-              "8px",
-            background:
-              "#023047",
-            color:
-              "white",
-            cursor:
-              "pointer"
+            display: "flex",
+            gap: "15px",
+            justifyContent: "center"
           }}
         >
-          Go To Dashboard
-        </button>
+
+          <button
+            onClick={() =>
+              navigate("/dashboard")
+            }
+            style={{
+              padding: "12px 25px",
+              border: "none",
+              borderRadius: "8px",
+              background: "#023047",
+              color: "white",
+              cursor: "pointer"
+            }}
+          >
+            Dashboard
+          </button>
+
+          <button
+            onClick={() =>
+              navigate("/")
+            }
+            style={{
+              padding: "12px 25px",
+              border: "none",
+              borderRadius: "8px",
+              background: "#ffb703",
+              color: "black",
+              cursor: "pointer"
+            }}
+          >
+            Home
+          </button>
+
+        </div>
 
       </div>
     </div>

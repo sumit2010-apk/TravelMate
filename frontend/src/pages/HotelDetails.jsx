@@ -1,24 +1,31 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import Reviews from "../components/Reviews";
 
 function HotelDetails() {
 
   const { id } = useParams();
+  const navigate = useNavigate();
 
-  const [hotel, setHotel] = useState(null);
+  const API_URL =
+    "https://travelmate1-u8qz.onrender.com";
+
+  const [hotel, setHotel] =
+    useState(null);
 
   useEffect(() => {
     fetchHotel();
   }, []);
 
   const fetchHotel = async () => {
+
     try {
 
-      const response = await axios.get(
-        `http://localhost:5000/api/travel/hotel/${id}`
-      );
+      const response =
+        await axios.get(
+          `${API_URL}/api/travel/hotel/${id}`
+        );
 
       setHotel(response.data);
 
@@ -27,15 +34,26 @@ function HotelDetails() {
       console.log(error);
 
     }
+
   };
 
   const bookHotel = () => {
-    alert(
-      `Booking initiated for ${hotel.name}`
+
+    navigate(
+      "/payment",
+      {
+        state: {
+          amount: hotel.price,
+          name: hotel.name,
+          type: "Hotel"
+        }
+      }
     );
+
   };
 
   if (!hotel) {
+
     return (
       <div
         style={{
@@ -43,12 +61,16 @@ function HotelDetails() {
           textAlign: "center"
         }}
       >
-        Loading Hotel Details...
+        <h2>
+          Loading Hotel Details...
+        </h2>
       </div>
     );
+
   }
 
   return (
+
     <div
       style={{
         maxWidth: "900px",
@@ -64,30 +86,44 @@ function HotelDetails() {
           width: "100%",
           height: "400px",
           objectFit: "cover",
-          borderRadius: "12px"
+          borderRadius: "15px"
         }}
       />
 
-      <h1>{hotel.name}</h1>
+      <h1
+        style={{
+          marginTop: "30px"
+        }}
+      >
+        {hotel.name}
+      </h1>
 
       <p>
-        📍 <strong>Location:</strong> {hotel.location}
+        📍 <strong>Location:</strong>{" "}
+        {hotel.location}
       </p>
 
       <p>
-        ⭐ <strong>Rating:</strong> {hotel.rating}
+        ⭐ <strong>Rating:</strong>{" "}
+        {hotel.rating}
       </p>
 
       <p>
-        💰 <strong>Price:</strong> ₹{hotel.price} / Night
+        💰 <strong>Price:</strong>{" "}
+        ₹{hotel.price} / Night
       </p>
 
       <button
         onClick={bookHotel}
         style={{
-          padding: "12px 20px",
+          padding: "14px 30px",
           marginTop: "20px",
-          cursor: "pointer"
+          border: "none",
+          borderRadius: "10px",
+          background: "#ffb703",
+          cursor: "pointer",
+          fontWeight: "bold",
+          fontSize: "16px"
         }}
       >
         Book Now
@@ -103,6 +139,7 @@ function HotelDetails() {
       <Reviews hotelId={hotel._id} />
 
     </div>
+
   );
 }
 
